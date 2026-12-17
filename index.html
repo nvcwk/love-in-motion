@@ -15,6 +15,7 @@
 <link rel="preload" href="Regular_Italic.woff?v=2" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="blooms.webp" as="image">
 <link rel="preload" href="foliage.webp" as="image">
+<link rel="preload" href="kitten.png" as="image">
 <style>
 @font-face{font-family:Petals;src:url(Regular.woff?v=2) format('woff');font-display:swap}
 @font-face{font-family:Petals;src:url(Regular_Italic.woff?v=2) format('woff');font-style:italic;font-display:swap}
@@ -38,6 +39,7 @@ svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.65;strok
 .quiet nav:focus-within{opacity:1}
 #play[aria-label="Play"] .pause,#play[aria-label="Pause"] .play,#sound[aria-pressed="true"] .off,#sound[aria-pressed="false"] .on{display:none}
 nav button:disabled{opacity:.4;cursor:wait}
+@media(orientation:landscape) and (max-height:650px){nav{left:auto;right:calc(12px + env(safe-area-inset-right));transform:none}}
 @media(prefers-reduced-motion:reduce){nav{transition:none}}
 </style>
 </head>
@@ -45,7 +47,7 @@ nav button:disabled{opacity:.4;cursor:wait}
 <main id="garden" aria-label="A garden for you">
   <div id="poster"></div>
   <div id="stills" aria-hidden="true"></div>
-  <canvas id="world" role="img" aria-label="A meadow of roses, peonies, lilies and wildflowers changes from golden afternoon to moonlight. Fireflies spell out ‘for you’ inside a ring of sparkling hearts."></canvas>
+  <canvas id="world" role="img" aria-label="A meadow of roses, peonies, lilies and wildflowers changes from golden afternoon to moonlight. Fireflies spell out ‘for you’ inside a ring of sparkling hearts. Golden lights form a pixel-art ginger cat with a tilted head among the roses."></canvas>
   <canvas id="lights" aria-hidden="true"></canvas>
   <header id="verse"><h1>Hey Baby Bianca,</h1> <p>here's a garden of<br>flowers that never wilt.</p></header>
   <audio src="garden.m4a" preload="metadata"></audio>
@@ -64,6 +66,7 @@ nav button:disabled{opacity:.4;cursor:wait}
 <script src="meadow.js"></script>
 <script src="render.js"></script>
 <script src="fireflies.js"></script>
-<script src="garden.js"></script>
+<script src="cat.js"></script>
+<script src="garden.js?v=2"></script>
 </body>
 </html>

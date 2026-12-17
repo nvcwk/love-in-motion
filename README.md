@@ -16,6 +16,7 @@ Run `python3 -m http.server 8080` at the repository root and open http://localho
 - `meadow.js` defines the planting, camera keyframes, sunset, moon, petal lighting and glow shaders.
 - `render.js` draws the meadow in WebGL 2 using the two flower and foliage texture sheets.
 - `fireflies.js` animates the handwriting and heart outlines using paths and individual points of light.
+- `cat.js` brings fireflies together into the pixel portrait in `kitten.png` as the lettering finishes. The cat stays among the roses until replay.
 - `garden.js` handles playback, touch, optional audio, visibility and a fallback that dissolves between rendered views when WebGL 2 is unavailable.
 
 ## Earlier animation

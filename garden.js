@@ -6,6 +6,7 @@
   const audio=root.querySelector('audio');
   const ctx=ink.getContext('2d');
   const lights=window.createFireflies();
+  let kitten;
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   const {camera,fade}=Meadow;
   let running=!motion.matches, music=false, ready=false, fallback=false;
@@ -131,6 +132,7 @@
     title.style.opacity=String(1-fade(4.22,5.28,elapsed));
     ctx.clearRect(0,0,w,h);
     lights(ctx,w,h,elapsed,cam.view[2]*h);
+    if(kitten) kitten(ctx,w,h,elapsed,cam.view[2]*h);
     if(!stars.length) return;
     ctx.save();
     ctx.globalCompositeOperation='lighter';
@@ -216,8 +218,16 @@
   async function start() {
     resize();
     indicator();
+    // The closing portrait loads independently so it never delays the opening.
+    const blooms=fetchImage('blooms.webp');
+    Promise.all([fetchImage('kitten.png'), blooms.catch(()=>[])])
+      .then(([[,image],[,roses]])=>{
+        kitten=window.createCat(image,roses);
+        if(ready && !running) draw();
+      })
+      .catch(error=>console.warn('The closing portrait could not be loaded.',error));
     try {
-      const images=await Promise.all(['blooms.webp','foliage.webp'].map(fetchImage));
+      const images=await Promise.all([blooms,fetchImage('foliage.webp')]);
       if(!fallback) render=createGarden(world,Object.fromEntries(images));
     } catch(e) {
       useStills();
