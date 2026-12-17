@@ -3,38 +3,68 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#211829">
 <meta name="robots" content="noindex,nofollow">
-<title>For You</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23f2a3cd' d='M16 28C-12 11 8-3 16 9 24-3 44 11 16 28'/%3E%3C/svg%3E">
-<link rel="preload" href="flowers.bin" as="fetch" crossorigin>
+<title>For You · A Garden That Never Wilts</title>
+<meta name="description" content="She loves flowers... so I coded her a garden that never wilts.">
+<meta property="og:title" content="For You">
+<meta property="og:description" content="A garden that never wilts.">
+<meta property="og:image" content="https://nvcwk.github.io/love-in-motion/dawn.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ee648e' d='M16 28C-12 11 8-3 16 9 24-3 44 11 16 28'/%3E%3C/svg%3E">
+<link rel="preload" href="Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="Regular_Italic.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="blooms.webp" as="image">
+<link rel="preload" href="foliage.webp" as="image">
 <style>
-@font-face{font-family:Petal;src:url(DMMono_400Regular.ttf) format('truetype');font-display:swap}
-*{box-sizing:border-box}
-body{margin:0;background:black;color:#fff;font-family:system-ui,sans-serif;overflow:hidden}
-main{height:100vh;height:100dvh;position:relative;display:grid;place-items:center;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
-canvas{display:block;width:min(100vw,71vh);width:min(100vw,71dvh);aspect-ratio:448/800;height:auto;position:absolute;top:46%;left:50%;transform:translate(-50%,-50%);background:center/contain no-repeat url(poster.webp);cursor:crosshair}
-nav{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:8px;align-items:center;color:#f1dce8;transition:opacity .55s}
-button{font:inherit;border:none;border-radius:50%;width:46px;height:46px;display:grid;place-items:center;background:#0705078c;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
-button:hover,button:focus-visible{background:#362231;outline:1px solid #926580;outline-offset:-2px}
-svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.quiet nav:not(:hover):not(:focus-within){opacity:.34}
-#play[aria-label="Pause"] .play,#play[aria-label="Play"] .pause,#sound[aria-pressed=true] .off,#sound[aria-pressed=false] .on{display:none}
-#status{position:absolute;bottom:calc(72px + env(safe-area-inset-bottom));font-size:14px;color:#f1dce8;text-align:center}
-@media(max-aspect-ratio: 2/3){canvas{top:48%}}
+@font-face{font-family:Petals;src:url(Regular.woff) format('woff');font-display:swap}
+@font-face{font-family:Petals;src:url(Regular_Italic.woff) format('woff');font-style:italic;font-display:swap}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#191624;color:#fff9ee;overflow:hidden}
+main{position:relative;isolation:isolate;height:100vh;height:100dvh;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none;background:linear-gradient(#654032,#eda974 25%,#312a1a 85%)}
+canvas,#poster,#stills,#stills img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#poster{background:center center / cover no-repeat url(dawn.webp)}
+@media(max-aspect-ratio:4/5){#poster{background-image:url(first-light.webp)}}
+#stills img{object-fit:cover;opacity:0}
+#stills img:last-child{object-position:68% 50%}
+#verse{position:absolute;top:24.4%;left:50%;width:100%;transform:translate(-50%,-1.46em);pointer-events:none;text-align:center;text-shadow:0 .05em .17em #24101ded,0 .015em .039em #1d0d09a8,0 .11em .58em #3d0f0ebe;font:normal min(8.2vw,6.5vh,68px)/1.04 Petals,Georgia,serif;font-size:min(8.2vw,6.5dvh,68px)}
+#verse small{display:block;letter-spacing:.36em;text-indent:.36em;font:500 .28em/1 system-ui,sans-serif;letter-spacing:.36em;margin-bottom:1.09em}
+h1{font:inherit;margin:0}
+p{font-size:.593em;line-height:1.1;font-style:italic;margin:.4em auto 0}
+nav{position:absolute;display:flex;align-items:center;gap:1px;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);transition:opacity .5s;color:#fff4e9}
+button{display:grid;place-items:center;border:0;padding:0;width:45px;height:45px;background:transparent;color:inherit;cursor:pointer;border-radius:50%;outline-offset:0}
+button:focus-visible{outline:1px solid currentColor;background:#160e2099}
+button:hover{background:#170b203d}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 3px black) drop-shadow(0 0 6px #0d0504aa)}
+.quiet nav:not(:hover):not(:focus-visible){opacity:.45}
+.quiet nav:focus-within{opacity:1}
+#play[aria-label="Play"] .pause,#play[aria-label="Pause"] .play,#sound[aria-pressed="true"] .off,#sound[aria-pressed="false"] .on{display:none}
+nav button:disabled{opacity:.4;cursor:wait}
+@media(prefers-reduced-motion:reduce){nav{transition:none}}
 </style>
 </head>
 <body>
-<main>
-<canvas width="672" height="1200" role="img" aria-label="Flowers made of pink and violet letters bloom around a blue butterfly. Touch to ripple the petals."></canvas>
-<audio src="score.m4a" preload="metadata" loop></audio>
-<output id="status" aria-live="polite"></output>
-<nav aria-label="Animation controls">
-<button id="play" aria-label="Pause" title="Pause"><svg viewBox="0 0 24 24"><path class="pause" stroke-width="2.6" d="M8 5v14M16 5v14"/><path class="play" d="M6 4l13 8-13 8z" fill="currentColor"/></svg></button>
-<button id="sound" aria-label="Music" title="Turn on music" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="off" d="M16 10l5 5m0-5-5 5"/><path class="on" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
-<button id="again" aria-label="Replay" title="Replay"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 .8 6M4 4v6h6"/></svg></button>
-</nav>
+<main id="garden" aria-label="A garden for you">
+  <div id="poster"></div>
+  <div id="stills" aria-hidden="true"></div>
+  <canvas id="world" role="img" aria-label="A meadow of roses, peonies, lilies and wildflowers changes from golden afternoon to moonlight. Fireflies spell out ‘for you’ inside a ring of sparkling hearts."></canvas>
+  <canvas id="lights" aria-hidden="true"></canvas>
+  <header id="verse"><small>POV</small><h1>she loves flowers...</h1><p>so I coded her a garden<br>that never wilts</p></header>
+  <audio src="garden.m4a" preload="metadata"></audio>
+  <nav aria-label="Garden controls">
+    <button id="play" disabled aria-label="Pause" title="Pause">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" stroke-width="2.6" d="M8 5v14M16 5v14"/><path class="play" d="M6 4l13 8-13 8z" fill="currentColor"/></svg>
+    </button>
+    <button id="sound" aria-label="Music" aria-pressed="false" title="Turn on music">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="off" d="M16 10l5 5m0-5-5 5"/><path class="on" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg>
+    </button>
+    <button id="again" disabled aria-label="Replay" title="Replay">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 .8 6M4 4v6h6"/></svg>
+    </button>
+  </nav>
 </main>
-<script src="flowers.js"></script>
-<script src="app.js"></script>
-</body></html>
+<script src="meadow.js"></script>
+<script src="render.js"></script>
+<script src="fireflies.js"></script>
+<script src="garden.js"></script>
+</body>
+</html>
