@@ -1,6 +1,6 @@
 # For You · A Garden That Never Wilts
 
-[Open the garden](https://nvcwk.github.io/love-in-motion/) · [Open the earlier flower and butterfly animation](https://nvcwk.github.io/love-in-motion/flowers.html)
+[Open the garden](https://nvcwk.github.io/love-in-motion/) · [Open the bouquet of words](https://nvcwk.github.io/love-in-motion/bouquet.html) · [Open the earlier flower and butterfly animation](https://nvcwk.github.io/love-in-motion/flowers.html)
 
 The camera descends into a meadow at sunset. At night the flowers light up and fireflies trace “for you” in the sky. The design and timing follow the supplied recording of @arpita_techai’s garden. The flowers and foliage were generated for this adaptation. The music is an excerpt from the supplied recording for personal playback. Rights to the music remain with its owners.
 
@@ -18,6 +18,15 @@ Run `python3 -m http.server 8080` at the repository root and open http://localho
 - `fireflies.js` animates the handwriting and heart outlines using paths and individual points of light.
 - `cat.js` brings fireflies together into the pixel portrait in `kitten.png` as the lettering finishes. The cat stays among the roses until replay.
 - `garden.js` handles playback, touch, optional audio, visibility and a fallback that dissolves between rendered views when WebGL 2 is unavailable.
+
+## A Bouquet for You
+
+[Watch the bouquet](https://nvcwk.github.io/love-in-motion/bouquet.html). Words of love in different languages turn into a bouquet, then the camera comes close enough to read the leaves. Tap anywhere on the scene to pause or resume. Use the speaker for music and the circular arrow to start over. Space, M and R work here too.
+
+This page plays one cleaned loop from the supplied recording of @fullofroses__ with the accompanying excerpt of “Angel” by Massive Attack featuring Horace Andy. The crop excludes the phone interface. The opening comes from the repeat in the recording and small areas obscured by controls were reconstructed from surrounding frames. The audio is trimmed and blended at the loop. The original animation and music belong to their respective creators.
+
+- `bouquet.html` and `bouquet.js` handle inline playback, reduced motion and the surrounding glow. The page starts muted.
+- `bouquet.mp4` contains 917 frames at 30 fps with stereo audio. `bud.webp` is the opening poster and `bouquet.webp` is the sharing image.
 
 ## Earlier animation
 
